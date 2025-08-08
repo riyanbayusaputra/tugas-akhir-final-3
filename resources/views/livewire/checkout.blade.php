@@ -318,27 +318,17 @@
   </div>
 
   <!-- Simple Bottom Button -->
-   <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-gray-100 p-4 z-50">
-    <div class="flex justify-between items-start mb-4">
-      <div>
-        <p class="text-sm text-gray-600">Total Pembayaran:</p>
-        <p class="text-lg font-semibold text-primary">Rp {{number_format($total)}}</p>
-        <!-- UPDATED: Hanya tampilkan info ongkir jika semua lokasi sudah dipilih dan ongkir > 0 -->
-        @if(!empty($selected_provinsi) && !empty($selected_kabupaten) && !empty($selected_kecamatan) && $shippingCost > 0)
-          <p class="text-xs text-gray-500">Termasuk ongkir: Rp {{number_format($shippingCost)}}</p>
-        @endif
-      </div>
-      <div class="text-right">
-        <p class="text-xs text-gray-500">{{count($carts)}} Menu</p>
-      </div>
+  <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-gray-100 p-4 z-50">
+    <div class="mb-3 text-center">
+      <p class="text-lg font-semibold text-primary" id="final-total">Total: Rp {{number_format($total)}}</p>
+      <p class="text-sm text-gray-600">{{count($carts)}} Menu</p>
     </div>
-
-    <!-- Validation Summary -->
+    
     @if ($errors->any())
       <div class="mb-3 p-3 bg-red-50 border border-red-200 rounded-lg">
         <div class="text-sm text-red-700">
           <i class="bi bi-exclamation-triangle mr-1"></i>
-          Mohon lengkapi semua field yang wajib diisi (bertanda *)
+          Mohon lengkapi semua field yang wajib diisi.
         </div>
       </div>
     @endif
